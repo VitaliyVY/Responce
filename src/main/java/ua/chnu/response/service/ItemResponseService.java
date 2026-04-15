@@ -17,10 +17,10 @@ public class ItemResponseService {
         this.itemStore = itemStore;
     }
 
-    public ApiResponse<Item> getById(long id) {
+    public ApiResponse<List<Item>> getById(long id) {
         return itemStore.findById(id)
-            .map(item -> ApiResponse.success(200, item))
-            .orElseGet(() -> ApiResponse.failure(404, ITEM_NOT_FOUND, null));
+            .map(item -> ApiResponse.success(200, List.of(item)))
+            .orElseGet(() -> ApiResponse.failure(404, ITEM_NOT_FOUND, Collections.emptyList()));
     }
 
     public ApiResponse<List<Item>> getAll() {

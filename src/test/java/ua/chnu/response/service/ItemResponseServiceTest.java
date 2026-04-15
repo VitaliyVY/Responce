@@ -32,12 +32,12 @@ class ItemResponseServiceTest {
         Item item = new Item(1L, "Notebook");
         when(itemStore.findById(1L)).thenReturn(Optional.of(item));
 
-        ApiResponse<Item> response = underTest.getById(1L);
+        ApiResponse<List<Item>> response = underTest.getById(1L);
 
         assertAll(
             () -> assertTrue(response.isSuccess()),
             () -> assertEquals(200, response.getStatusCode()),
-            () -> assertEquals(item, response.getData()),
+            () -> assertEquals(List.of(item), response.getData()),
             () -> assertNull(response.getErrorMessage())
         );
     }
@@ -46,13 +46,13 @@ class ItemResponseServiceTest {
     void whenItemIsAbsent_getByIdReturns404ApiResponse() {
         when(itemStore.findById(10L)).thenReturn(Optional.empty());
 
-        ApiResponse<Item> response = underTest.getById(10L);
+        ApiResponse<List<Item>> response = underTest.getById(10L);
 
         assertAll(
             () -> assertFalse(response.isSuccess()),
             () -> assertEquals(404, response.getStatusCode()),
             () -> assertEquals(ItemResponseService.ITEM_NOT_FOUND, response.getErrorMessage()),
-            () -> assertNull(response.getData())
+            () -> assertEquals(Collections.emptyList(), response.getData())
         );
     }
 
@@ -123,9 +123,10 @@ class ItemResponseServiceTest {
         Item item = new Item(7L, "Headphones");
         when(itemStore.findById(7L)).thenReturn(Optional.of(item));
 
-        ApiResponse<Item> response = underTest.getById(7L);
+        ApiResponse<List<Item>> response = underTest.getById(7L);
 
         assertTrue(response.isSuccess());
+        assertEquals(List.of(item), response.getData());
         assertNull(response.getErrorMessage());
     }
 }
